@@ -1,46 +1,31 @@
-# Fanisi Digital website
+# Fanisi IT — business IT equipment maintenance
 
-Live website: https://fanisidigital.co.ke/
+A static, accessible React/TypeScript website for Kenyan institutions and businesses that need IT equipment servicing, diagnostics, repairs and fleet maintenance.
 
-Fanisi Digital provides website development, WhatsApp automation and custom CRM solutions for Kenyan businesses. This repository contains the published website source, its static rendering scripts, local assets and automated tests.
+## Local development
 
-## Run locally
+Node.js 22 or newer. Run `npm ci`, `npm run build`, `npm test`, then `npm run preview -- --port 5182`. `npm run dev` is available for source editing. Production pages are fully rendered before JavaScript runs; local previews send a noindex header.
 
-Requires Node.js 22 or newer.
+## Pages and content
 
-```sh
-npm ci
-npm run build
-npm test
-npm run preview -- --port 5180
-```
+Home, Services, Industries, About Us, Contact, Case Studies and Privacy. Case-study navigation and home sections remain hidden until approved evidence exists. The empty case-study destination is noindex and excluded from the sitemap.
 
-For source editing, run `npm run dev`. Preview and development responses include a noindex header; production HTML remains indexable.
+Source is in `src/maintenance/`. Services, industries and verified-proof records live in `content.mjs`; page components in `Site.tsx`; enquiry validation and encoding in `enquiry.mjs`; browser enhancements in `client.ts`; the isolated design system in `site.css`; metadata/schema in `seo.mjs`.
 
-## Implementation
+## Enquiries
 
-React and TypeScript render ten complete pages at build time. The production site uses a small native browser script for navigation, the interactive sample journey and enquiry preparation. CSS includes the photo zoom, staggered entrances, one-time scroll reveals and reduced-motion support. Fonts and optimized images are hosted locally.
+No backend is connected. The form validates details, shows a preview and prepares an encoded WhatsApp link for 254114488930. Nothing is sent automatically or saved to browser storage. The visitor opens WhatsApp and chooses whether to send. JavaScript-disabled visitors receive phone/email alternatives.
 
-Pages: Home, Solutions, Our Work, About, Contact, three individual service pages, business guide and privacy. Main navigation uses separate URLs; the enquiry form lives on /contact/. Floating shortcuts provide WhatsApp and native quick help on every page.
+## Build and hosting
 
-The enquiry form validates name and message, prepares an encoded WhatsApp link and leaves sending to the visitor. It stores no form details. The demonstration uses sample data and connects to neither WhatsApp nor a CRM. Optional measurement hooks are disabled by default.
+`maintenance-assets.mjs` optimizes the real repair photo and existing logo, copies licensed fonts and generates the sitemap/llms file. `maintenance-prerender.mjs` renders every public route and noindex redirects for retired URLs. Only `dist/` is deployed. The existing GitHub Pages workflow still builds and tests the project on a push to main. Domain: https://fanisidigital.co.ke/; DNS remains at HostAfrica. The GitHub Pages workflow publishes the main branch; see the current release verification for deployment status.
 
-## Deployment
+The old digital-services source has been removed from the active app and public assets; a local archival copy is in `releases/previous-source/` and `releases/previous-digital-services-source.zip`. It must not be deployed.
 
-GitHub Pages hosts the website at https://fanisidigital.co.ke/. The domain remains registered and managed at HostAfrica.
+## Evidence and photography
 
-Every push to `main` triggers `.github/workflows/pages.yml`: install dependencies, build all six static pages, run the tests, upload `dist`, and deploy it with GitHub Pages. Manual deployment is also available from Actions. GitHub Pages settings use GitHub Actions as the source and `fanisidigital.co.ke` as the custom domain.
+No qualifications, customer logos, testimonials, years of experience, case-study outcomes or performance statistics have been invented. Real workshop photos, qualifications and reports await owner-approved evidence. The current hero is an attributed real stock photograph, not Fanisi staff or premises. See `docs/maintenance/ASSETS.md` and `docs/maintenance/HANDOFF.md`.
 
-HostAfrica website DNS:
+## Nairobi search content
 
-| Name | Type | Value |
-| --- | --- | --- |
-| @ | A | 185.199.108.153 |
-| @ | A | 185.199.109.153 |
-| @ | A | 185.199.110.153 |
-| @ | A | 185.199.111.153 |
-| www | CNAME | sighmore.github.io |
-
-The original Sites deployment manifest is retained for release history. It does not control GitHub Pages hosting. Existing mail and Google verification records are separate from this website configuration.
-
-See `PRODUCT.md` and `DESIGN.md` for product scope and brand design decisions. The AI-generated editorial image is illustrative and does not represent Fanisi staff or a client photograph.
+The site includes six focused Nairobi service pages, a school computer-lab page and an assessment guide. Metadata, canonical links, service/entity schema and FAQs share the same content sources. See docs/maintenance/NAIROBI-SEO-GEO.md for query intent, sources, limitations and Google Business Profile/Search Console follow-up.

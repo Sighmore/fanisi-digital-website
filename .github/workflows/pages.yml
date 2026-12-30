@@ -1,4 +1,4 @@
-name: Deploy Fanisi Digital to GitHub Pages
+name: Deploy Fanisi IT to GitHub Pages
 
 on:
   push:

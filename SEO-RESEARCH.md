@@ -1,35 +1,51 @@
-# Fanisi Digital — SEO and GEO implementation
+# Fanisi IT: Nairobi search visibility
 
-Research date: 30 October 2026. Search results indicate visibility for the queries inspected; they do not establish traffic, conversion performance or a stable ranking. Competitor text, claims, reviews and business schema were not copied.
+## Research basis
 
-## Local competitor observations
+Observed public search results, not keyword-planner volume or a Search Console query export. These themes are intent hypotheses to validate after indexing; no ranking or traffic claim is made. Copy is original and based on Fanisi's approved service scope.
 
-| Reference | Observed pattern | Fanisi adaptation |
-| --- | --- | --- |
-| [Priscom laptops](https://priscom.co.ke/products/laptops) | Local product/category intent, exact specifications, buying FAQs and visible contact details | Nairobi wording, factual specifications, availability clarification, buying FAQs |
-| [Nairobi Computer Shop laptops](https://nairobicomputershop.co.ke/catalogue/category/laptops/) | Category navigation, named models and visible prices | Preserve computer/category and buying-guide links; retain one featured model |
-| [Fahavi Computers](https://fahavicomputers.co.ke/) | Location, intended uses and product categories are explicit | Clearly identify Nairobi, computers and buying advice without importing warranty/delivery claims |
-| [USBIT web design](https://www.usbitsolutions.com/web-design/) | At-a-glance inclusions, service pricing, process and FAQs | Explain Fanisi’s own KSh 24,999 starting offer and confirmed one-year inclusions |
-| [Kenya Web Studio](https://webdesignkenya.co.ke/web-design-nairobi) | Service-and-location focus, scope explanations and direct answers | Original website-development copy and separately quoted full-stack work |
-| [Codestream packages](https://codestream.co.ke/packages/) | Separate packages and explicit included features | Distinguish the landing page offer from full-stack websites |
+| Search need | Canonical destination | Useful answer |
+|---|---|---|
+| Computer maintenance / office computer servicing Nairobi | /services/computer-maintenance-nairobi/ | Planned servicing scope, conditions, access and repair exclusions |
+| Laptop repair Nairobi / computer not turning on / overheating | /services/laptop-desktop-repair-nairobi/ | Symptom-first diagnosis, quotation and turnaround caveats |
+| Laptop motherboard repair Nairobi | /services/motherboard-repair-nairobi/ | Repairability, component-level work and replacement comparison |
+| Computer fleet assessment Nairobi | /services/computer-fleet-assessment-nairobi/ | Device register, priorities and report requirements |
+| Slow office computer / SSD and RAM upgrade Nairobi | /services/computer-upgrades-nairobi/ | Compatibility and condition before an upgrade |
+| IT maintenance contract / annual computer servicing Nairobi | /services/it-maintenance-contracts-nairobi/ | Coverage, response terms, parts and repair approval |
+| School computer-lab maintenance Nairobi | /industries/school-computer-lab-maintenance-nairobi/ | Term dates, critical devices, student-data access and priorities |
+| Computer repair cost Nairobi / repair versus replacement | /guides/computer-maintenance-nairobi/ | Cost drivers, quotation questions and decision comparison |
+
+Public result sources illustrating these themes:
+- https://supreonix.com/support/services/it-maintenance
+- https://www.sinsalhightech.com/services/repair-contracts
+- https://isoftsecurity.co.ke/computer-repair.html
+- https://shahtechsolution.com/laptop-desktop-repair-kenya/
+
+These sources were used to identify query themes, not to establish Fanisi's capabilities, copy text, prices or operating terms.
 
 ## Implemented
 
-- Production homepage title, description, canonical URL, en-KE language, Open Graph/social cards and favicon.
-- Complete prerendered page content and crawlable links; a small native interaction script preserves enquiry and menu behaviour without shipping React hydration.
-- Organization, WebSite, WebPage, Service and FAQPage JSON-LD using only supplied Fanisi facts. No invented street address, reviews, ratings, opening hours or live product inventory.
-- Original visible FAQs, sharing their text with JSON-LD to prevent drift.
-- robots.txt allows crawling; sitemap.xml lists the homepage, /guides/ and /privacy/, all implemented by this project. All customer navigation is local; old-site anchors have been replaced.
-- Optional llms.txt factual summary; it is not a known ranking requirement or a promise of AI citations.
-- Development and production-preview servers send noindex headers. Production HTML is indexable when deployed on the canonical domain without those preview headers.
+Nairobi-specific titles and descriptions; distinct service URLs; server-rendered answers and FAQs; city-level service coverage in Organization/Service schema; a stable organisation ID; verified phone/email; linked contact details; canonical URLs; nested breadcrumb data; internal service and guide links; a sitemap of 14 indexable pages; and an optional llms.txt navigation summary. The empty case-study route remains noindex. No fake reviews, rating, office branches, map coordinates, street address, business hours, prices, credentials, response guarantees or warranty periods.
 
-## Guidance and limits
+The visible Nairobi overview explicitly asks visitors to confirm site access, handover and any charges. No neighbourhood doorway pages were created. The service pages are distinct subjects, not city-name permutations.
 
-[Google AI features guidance](https://developers.google.com/search/docs/appearance/ai-features) says the usual SEO foundations apply and no special AI markup or text file is required. [JavaScript SEO guidance](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) supports making content accessible to crawlers. [Organization guidance](https://developers.google.com/search/docs/appearance/structured-data/organization) informs business identity markup. [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots) distinguishes search crawling from other bots; the general allow rule does not impose a new training preference.
+## GEO scope
 
-FAQPage markup describes visible questions; no FAQ search-result enhancement or AI citation is promised. No external rich-result validator, Search Console ownership or analytics account was accessed. Lighthouse performance lab results are documented in PERFORMANCE.md; they are not ranking evidence. This is an offline implementation check, not evidence of indexing or ranking.
+The approach is readable, extractable, specific content: a direct service definition, named place and contact entity, symptoms, scope, preparation checklist and concise questions/answers. It is not an AI-ranking guarantee. Google's guidance says no special AI files or schema are required. llms.txt is an optional convenience, not evidence of AI visibility or a ranking mechanism. FAQ schema describes the actual visible questions; no FAQ rich-result eligibility is promised.
 
-## When deploying to the existing domain
+Primary guidance:
+- https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- https://support.google.com/business/answer/3038177
+- https://support.google.com/business/answer/9157481
 
-Deploy the generated dist/ assets to https://fanisidigital.co.ke/. The owner requested local navigation instead of old-site links. If replacing an existing production site, configure host-level redirects from retired URLs to the relevant new guide sections or homepage sections. Unknown paths must return real 404 responses rather than a catch-all homepage. Preserve any existing sitemap entries for real pages; merge these implemented page entries rather than replacing an established full-site sitemap blindly. Confirm HTTPS, the canonical www/non-www redirects and absence of noindex on production. Replace/clear the local-reference laptop photo before publishing. Validate rendered markup with Google Rich Results Test and Schema Markup Validator, then submit the sitemap in the owner’s Search Console and maintain consistent business details in their verified Business Profile. No account submissions or production changes were performed here.
+## Remaining owner actions after publication
 
+1. Submit https://fanisidigital.co.ke/sitemap.xml in the existing verified Search Console property; inspect a main service URL and request indexing if appropriate. The verification token is preserved. No Search Console submission or indexing claim was made by the build.
+2. Confirm the actual customer-facing address or service-area model, business hours and real coverage. Use those facts consistently on the website and a verified Google Business Profile. No profile was created or modified.
+3. Use the genuine real-world name Fanisi IT only if it is the name used for the business. Do not add keywords or unverified locations to the profile name.
+4. Supply real workshop/team photographs, qualifications and client-approved maintenance cases. Publish only approved evidence.
+5. Review impressions, clicks, query terms and assessment enquiries in Search Console over time. Separate consumer repair queries from qualified school/office/fleet enquiries before changing priorities.
+
+## Validation
+
+Build renders 15 pages including the hidden, noindex case-study destination. Ten automated tests include all internal links, per-route titles/canonicals, one H1, asset delivery, every schema FAQ against actual body copy, Nairobi entity facts, enquiry encoding and approval gates. Existing enquiry behavior is retained.

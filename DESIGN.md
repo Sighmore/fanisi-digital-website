@@ -1,39 +1,23 @@
-# Fanisi Digital design system
+# Fanisi IT maintenance design system
 
-## Direction
-Premium business-growth consultancy. Editorial hierarchy, a calm white/mint canvas, confident navy, purposeful teal, and realistic labelled customer-journey UI. The business promise leads on desktop and mobile. A single primary consultation action is consistent throughout.
+Enterprise equipment maintenance for Kenyan organisations. An equipment-first, credible visual language with white surfaces, deep navy type, restrained teal accents, fine rules and generous space. The primary action is Request an Equipment Assessment.
 
-## Extracted brand and reusable tokens
-| Role | Token | HEX | Origin / use |
-|---|---|---|---|
-| Primary | --brand-primary / --teal | #006e73 | Exact live-site accessible teal; links and emphasis |
-| Secondary / dark | --brand-secondary / --navy | #072247 | Exact live-site navy; headings, CTA, dark sections |
-| Accent | --brand-accent / --aqua | #08b7b8 | Exact live-site aqua / supplied FD identity; decorative use |
-| Light | --mint | #edf9f7 | Exact live-site mint; calm section rhythm |
-| Border | --border | #dbe7e7 | Exact live-site border |
-| Background | --background | #ffffff | Existing white |
-| Surface | --surface | #f5faf9 | Teal-derived near-white |
-| Raised tint | --surface-deep | #e3f2ef | Teal-derived tint |
-| Body | --text | #233e50 | Navy-derived body |
-| Secondary text | --text-secondary | #536772 | Navy/teal-derived accessible secondary text |
-| Hover | --interactive-hover | #00575c | Darker primary teal |
-| Focus | --focus | #006e73 | Light surfaces; #7addd2 or #70dcd0 on dark surfaces |
+## Tokens
 
-Montserrat display at weight 650 with responsive clamp(), Inter body at 16–19px and task labels at 14px. Secondary metadata is normally 12px; tiny type is confined to illustrative miniature UI. No new font families. Local licensed WOFF2 fonts are preloaded.
+`src/maintenance/site.css` is the only runtime stylesheet. Navy #072247; teal #006e73; aqua #08b7b8; ink #263d50; muted #536773; paper #f6f9f9; mint #eaf4f2; rule #d5e1e3. Colours and fonts are root tokens. Display: self-hosted Montserrat; body: self-hosted Inter. One capped 1280px container, desktop gutters56px, tablet40/24px, mobile20px. Controls have visible focus, at least44px hit areas and reduced-motion support.
 
-Spacing scale: 8 / 16 / 24 / 32 / 48 / 64 / 96px. Page max-width 1240px; desktop gutters 48px, tablet 32px, mobile 20px. CTA radius 6px, interface radius 10–12px. Focus rings remain visible, touch controls at least 44px, reduced-motion removes animations and smooth scrolling.
+## Compositions
 
-## Homepage architecture
-Hero promise + labelled enquiry preview → expertise/process trust → business friction → three editorial service transformations → connected four-stage journey (six operational handoffs) → interactive sample demonstration → business-first approach + engagement process → consultation form and next-step explanation.
+Home: equipment photograph and three-line value proposition; business-problem index; six service links; industry list; six-step maintenance process; accountable handover guidance; corporate plan scope; assessment form. No unverified proof or case-study cards. Interior pages share chrome and use a short introduction followed by service or industry chapters, FAQs and a relevant assessment action.
 
-## Reuse
-PageShell, SiteHeader, SiteFooter, ConsultationLink, HeroJourney, ServiceVisual, ConnectedJourney, GrowthDemo, FAQ and ContactSection. Service page content is centralized in src/lib/services.mjs; FAQ content and structured data share the same source. Inline production CSS prevents a blocking stylesheet request.
+## Assets and motion
 
-## Motion
-One restrained hero entrance and short panel transitions; no autoplay, parallax, hidden-on-scroll content or continuous decoration. Native accessible controls provide the core experience.
+The existing full-name Fanisi wordmark remains. Photography is real attributed stock, clearly identified as a reference rather than company evidence. No new AI photographs. A short opacity/transform entrance is the only automatic motion and is disabled under reduced motion. Content remains visible without scripts.
 
-## Visual refinement — approved copy retained
+## Truth and conversion
 
-A generated editorial business-planning scene now anchors the hero above the illustrative enquiry preview. The photograph is an AI illustration, not a team or client claim. Original wording, navigation, enquiry behaviour and the interactive demonstration stay intact. The refinement adds stronger navy/teal section contrast, alternating service compositions, a dark application header, distinct consultation destination, and greater visual depth. Existing palette and fonts remain unchanged.
+No numerical results, qualifications, fixed response commitments or warranty periods without approval. Terms and coverage are confirmed per scope. The form prepares a message, never displays a delivery-success claim, and leaves sending to the visitor.
 
-UI/UX Pro Max: the first broad design-system recommendation was rejected because liquid glass and a black/gold palette did not fit the approved brand. The verified narrower Minimalism & Swiss Style result informs grid clarity, type hierarchy, low-motion interactions and contrast; it does not replace Fanisi's palette. Frontend Design informs the editorial composition. No new runtime dependencies.
+## Current reference styling
+
+The user selected https://itservices.sites.motocms.com/ as the visual reference. `reference-style.css` supplies a photographic full-width dark hero, transparent two-level header, phone/email utility strip, centred regular-weight Inter headings, charcoal service cards, cobalt blue actions (#265fd4) and green line icons (#25b96a). Only the general design language is adapted; the template's text, logo, customer metrics, testimonials and assets are not reused. The wordmark is Fanisi IT with an original simple processor icon. Interior pages share the same identity. Existing domain, email address and verified phone number are retained.
