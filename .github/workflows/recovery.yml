@@ -6,11 +6,11 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: fanisi-recovery
   cancel-in-progress: true
 jobs:
   publish:
-    runs-on: [self-hosted, Windows, fanisi-recovery]
+    runs-on: [self-hosted, fanisi-recovery]
     timeout-minutes: 15
     environment:
       name: github-pages
@@ -27,3 +27,4 @@ jobs:
       - name: Deploy verified static release
         id: deployment
         uses: actions/deploy-pages@v4
+
