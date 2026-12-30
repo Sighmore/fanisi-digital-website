@@ -1,23 +1,21 @@
-# Fanisi IT maintenance design system
+# Fanisi IT — premium equipment maintenance website
 
-Enterprise equipment maintenance for Kenyan organisations. An equipment-first, credible visual language with white surfaces, deep navy type, restrained teal accents, fine rules and generous space. The primary action is Request an Equipment Assessment.
+Mode: Persuade on marketing pages; Read on the Nairobi buyer guide. Primary task: request an equipment assessment. Audience: Nairobi decision-makers managing business and institutional computer fleets.
 
-## Tokens
+## Visual system
 
-`src/maintenance/site.css` is the only runtime stylesheet. Navy #072247; teal #006e73; aqua #08b7b8; ink #263d50; muted #536773; paper #f6f9f9; mint #eaf4f2; rule #d5e1e3. Colours and fonts are root tokens. Display: self-hosted Montserrat; body: self-hosted Inter. One capped 1280px container, desktop gutters56px, tablet40/24px, mobile20px. Controls have visible focus, at least44px hit areas and reduced-motion support.
+Retain the supplied FD monogram, displayed from the original transparent logo, with a live-text Fanisi IT name. White monogram on dark surfaces; teal IT lettering. No replacement processor icon in the wordmark.
 
-## Compositions
+The MotoCMS reference remains the basis of the photographic opening and straightforward navigation. Refine the rest into concise editorial sections: open service rows rather than repeated cards, industry links, a dark six-step process, a quiet local guide section, a scoped maintenance plan and assessment form. Homepage handover detail is available on About instead of repeated in full.
 
-Home: equipment photograph and three-line value proposition; business-problem index; six service links; industry list; six-step maintenance process; accountable handover guidance; corporate plan scope; assessment form. No unverified proof or case-study cards. Interior pages share chrome and use a short introduction followed by service or industry chapters, FAQs and a relevant assessment action.
+Self-hosted Inter. Headings 500 weight, tracking no tighter than -0.04em. Navy #102a36, teal #006e73, aqua #64ded0, white and paper #f4f7f6. 1320px container; 56/40/24/20px responsive gutters. Section spacing 96/80/64px. Minimal 6px control radii, 12px form and scope surfaces. No glass, badges, fictional proof or decorative charts.
 
-## Assets and motion
+## Content and interaction
 
-The existing full-name Fanisi wordmark remains. Photography is real attributed stock, clearly identified as a reference rather than company evidence. No new AI photographs. A short opacity/transform entrance is the only automatic motion and is disabled under reduced motion. Content remains visible without scripts.
+One primary assessment action. Short homepage summaries lead to complete service and Nairobi search pages. Preserve factual scope, clear approval boundaries and all FAQ/schema alignment. No fabricated prices, certifications, response times or outcomes. Real attributed stock repair photograph remains explicitly a reference.
 
-## Truth and conversion
+44px minimum controls, visible focus, semantic navigation/dialog, labelled fields, explicit WhatsApp preview and send choice. Native readable content without scroll dependencies. Reduced-motion disables entrance and interaction movement. No new animation runtime.
 
-No numerical results, qualifications, fixed response commitments or warranty periods without approval. Terms and coverage are confirmed per scope. The form prepares a message, never displays a delivery-success claim, and leaves sending to the visitor.
+## Evidence
 
-## Current reference styling
-
-The user selected https://itservices.sites.motocms.com/ as the visual reference. `reference-style.css` supplies a photographic full-width dark hero, transparent two-level header, phone/email utility strip, centred regular-weight Inter headings, charcoal service cards, cobalt blue actions (#265fd4) and green line icons (#25b96a). Only the general design language is adapted; the template's text, logo, customer metrics, testimonials and assets are not reused. The wordmark is Fanisi IT with an original simple processor icon. Interior pages share the same identity. Existing domain, email address and verified phone number are retained.
+Content structure informed by NN/g concise/scannable/objective web-writing research and GOV.UK clear-structure guidance. UI/UX Pro Max enterprise-service result supports clear hierarchy, readable contrast and low-friction enquiries. Its initial luxury/glass result was rejected as unsuitable for equipment maintenance. Impeccable distill and craft-floor guidance used for removing repetition and card clutter.
