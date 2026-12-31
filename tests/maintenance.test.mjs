@@ -4,11 +4,20 @@ import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs';
 import {validateAssessment,assessmentUrl,assessmentMessage} from '../src/maintenance/enquiry.mjs';
 import {pages,pageGraph} from '../src/maintenance/seo.mjs';
 import {services,industries,caseStudies,approvedCases,faqs,verifiedProof,approvedProof} from '../src/maintenance/content.mjs';
+import {business,contactEmail,whatsappUrl} from '../src/maintenance/config.mjs';
 const valid={company:'Nairobi School',person:'Amina',phone:'+254 700 123 456',email:'',equipment:'Laptops',fleet:'21–50 devices',location:'Nairobi',needs:'Repeated startup faults in our computer lab.'};
 const load=path=>readFileSync(`dist${path}index.html`,'utf8');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/'/g,'&#x27;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-test('assessment requires a company, contact, location, equipment, fleet and meaningful needs',()=>{
- const {errors}=validateAssessment({});for(const key of ['company','person','phone','equipment','fleet','location','needs'])assert.ok(errors[key],key);
+
+test('contact configuration keeps unverified email addresses inactive and contextual messages editable',()=>{
+ try{business.domainEmail='hello@example.org';business.domainEmailVerified=false;assert.equal(contactEmail(),'fanisidigital@gmail.com');business.domainEmailVerified=true;assert.equal(business.email,'hello@example.org');}finally{business.domainEmail=null;business.domainEmailVerified=false;}
+ for(const intent of ['general','repair','maintenance','assessment']){const url=new URL(whatsappUrl(intent));assert.equal(url.pathname,'/254114488930');assert.match(url.searchParams.get('text'),/^Hello Fanisi IT,/);}
+ assert.match(new URL(whatsappUrl('maintenance')).searchParams.get('text'),/maintenance agreement/);
+});
+test('assessment requires only name, a reply contact and the equipment issue',()=>{
+ const {errors}=validateAssessment({});assert.deepEqual(Object.keys(errors).sort(),['contact','needs','person']);
+ assert.deepEqual(validateAssessment({person:'Amina',contact:'amina@example.org',needs:'Laptop will not start.'}).errors,{});
+ assert.deepEqual(validateAssessment({...valid,company:'',equipment:'',fleet:'',location:''}).errors,{});
  assert.ok(validateAssessment({...valid,needs:'  '}).errors.needs);
  assert.ok(validateAssessment({...valid,company:'x'.repeat(151)}).errors.company);
  assert.ok(validateAssessment({...valid,needs:'x'.repeat(2001)}).errors.needs);
@@ -16,17 +25,20 @@ test('assessment requires a company, contact, location, equipment, fleet and mea
 test('either phone or email is sufficient, while provided contact details must be valid',()=>{
  assert.deepEqual(validateAssessment(valid).errors,{});
  assert.deepEqual(validateAssessment({...valid,phone:'',email:'ict@example.org'}).errors,{});
- assert.ok(validateAssessment({...valid,phone:'',email:''}).errors.phone);
- assert.ok(validateAssessment({...valid,email:'not-an-email'}).errors.email);
- assert.ok(validateAssessment({...valid,phone:'123'}).errors.phone);
- assert.ok(validateAssessment({...valid,phone:'-------'}).errors.phone);
+ assert.ok(validateAssessment({...valid,phone:'',email:''}).errors.contact);
+ assert.ok(validateAssessment({...valid,email:'not-an-email'}).errors.contact);
+ assert.ok(validateAssessment({...valid,phone:'123'}).errors.contact);
+ assert.ok(validateAssessment({...valid,phone:'-------'}).errors.contact);
+ assert.deepEqual(validateAssessment({person:'Amina',contact:'+254 700 123 456',needs:'Laptop fault.'}).errors,{});
+ assert.ok(validateAssessment({person:'Amina',contact:'bad@',needs:'Laptop fault.'}).errors.contact);
  assert.ok(validateAssessment({...valid,fleet:'999999 guaranteed',equipment:'unsupported'}).errors.fleet);
 });
 test('WhatsApp messages encode complete Unicode content and use only the verified recipient',()=>{
  const data={...valid,company:'School & Training + Ltd',needs:'Faults: power & fan\nPlease assess <script> text. Café ✓'};
  const url=new URL(assessmentUrl(data));assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/254114488930');assert.equal(url.searchParams.get('text'),assessmentMessage(data));
  for(const value of Object.values(data).filter(Boolean))assert.ok(url.searchParams.get('text').includes(value),value);
- assert.throws(()=>assessmentUrl({...valid,company:''}));
+ assert.throws(()=>assessmentUrl({...valid,person:''}));
+ const minimal=assessmentMessage({person:'Amina',contact:'amina@example.org',needs:'Laptop fault.'});assert.doesNotMatch(minimal,/Company|Equipment:|Location:|undefined/);
 });
 test('unapproved or unverified case studies cannot pass the publication gate',()=>{
  assert.equal(approvedCases().length,0);
@@ -43,7 +55,7 @@ test('all new pages are prerendered with one heading and equipment-only position
   assert.doesNotMatch(html,/website development|WhatsApp automation|CRM solutions|Coach Lincolyn|growth consultation|business-planning|data-demo|ClearOps/i,path);
   assert.doesNotMatch(html,/aggregateRating|ISO certified|24\/7|years of experience|guaranteed response/i,path);
  }
- const home=load('/');assert.match(home,/Keep Your Business IT <span>Running\./);assert.match(home,/Request an Equipment Assessment/);
+ const home=load('/');assert.match(home,/Computer repairs and maintenance for/);assert.match(home,/Nairobi businesses/);assert.match(home,/Request an assessment/);
  for(const s of services)assert.ok(load('/services/').includes(esc(s.fullName)),s.name);
  for(const i of industries)assert.ok(load('/industries/').includes(`id="${i.slug}"`));
 });
@@ -55,9 +67,11 @@ test('all internal links resolve to existing new pages and section anchors',()=>
  }
 });
 test('form is honest about delivery and protects the no-script path',()=>{
- const html=load('/contact/');for(const field of ['company','person','phone','email','equipment','fleet','location','needs'])assert.ok(html.includes(`name="${field}"`),field);
- assert.match(html,/<button[^>]*data-prepare[^>]*disabled/);assert.match(html,/<noscript>/);assert.match(html,/This website has not sent your details/);assert.match(html,/data-whatsapp-ready/);
- const client=readFileSync('src/maintenance/client.ts','utf8');assert.match(client,/preview.textContent=/);assert.doesNotMatch(client,/localStorage|sessionStorage|fetch\(|innerHTML|window.open/);
+ const html=load('/contact/');for(const field of ['company','person','contact','equipment','fleet','location','needs'])assert.ok(html.includes(`name="${field}"`),field);
+ assert.match(html,/<button[^>]*data-prepare[^>]*disabled/);assert.match(html,/<noscript>/);assert.match(html,/Continue to WhatsApp/);assert.match(html,/<details class="optional-details"/);
+ assert.doesNotMatch(html,/class="whatsapp-float"/);
+ const client=readFileSync('src/maintenance/client.ts','utf8');assert.match(client,/window.location.assign\(assessmentUrl\(input\)\)/);assert.doesNotMatch(client,/localStorage|sessionStorage|fetch\(|innerHTML|window.open/);
+ const analytics=readFileSync('src/maintenance/analytics.ts','utf8');assert.doesNotMatch(analytics,/FormData|\.value\b|emailAddress|enquiryContent|fetch\(/);
 });
 test('metadata, FAQ markup and sitemap reflect the new services without fabricated proof',()=>{
  const titles=new Set();for(const [path,page]of Object.entries(pages)){
@@ -66,7 +80,7 @@ test('metadata, FAQ markup and sitemap reflect the new services without fabricat
   if(path==='/'||path==='/services/')assert.equal(graph.filter(x=>x['@type']==='Service').length,6);
   if(path==='/services/'||path==='/about/')for(const faq of faqs){assert.ok(html.includes(esc(faq.question)));assert.ok(html.includes(esc(faq.answer)));}
  }
- assert.equal(titles.size,15);assert.match(load('/case-studies/'),/noindex, nofollow/);assert.doesNotMatch(load('/'),/class="case-grid"|Lincolyn|testimonial|certification/i);
+ assert.equal(titles.size,15);assert.match(load('/case-studies/'),/noindex, nofollow/);assert.doesNotMatch(load('/'),/class="case-grid"|class="testimonial-list"|class="team-list"|Lincolyn/);
  const sitemap=readFileSync('dist/sitemap.xml','utf8');assert.equal((sitemap.match(/<loc>/g)||[]).length,14);assert.doesNotMatch(sitemap,/case-studies|solutions|our-work/);
  assert.doesNotMatch(readFileSync('dist/llms.txt','utf8'),/website development|WhatsApp automation|CRM solutions/i);
 });
@@ -76,7 +90,7 @@ test('Nairobi pages answer distinct needs and their FAQ schema matches visible c
   const graph=JSON.parse(html.match(/type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])['@graph'];
   for(const item of graph.find(x=>x['@type']==='FAQPage')?.mainEntity||[]){assert.ok(body.includes(esc(item.name)),path+item.name);assert.ok(body.includes(esc(item.acceptedAnswer.text)),path+item.name);}
   const org=graph.find(x=>x['@type']==='Organization');assert.equal(org.areaServed.name,'Nairobi');assert.ok(!org.geo&&!org.address.streetAddress&&!org.openingHours&&!org.review&&!org.priceRange);
-  if(path.includes('nairobi')){assert.match(page.title,/Nairobi/);assert.ok(body.includes('Nairobi'));assert.ok(body.includes('Request an Equipment Assessment'));}
+  if(path.includes('nairobi')){assert.match(page.title,/Nairobi/);assert.ok(body.includes('Nairobi'));assert.ok(body.includes('Request an assessment'));}
  }
  assert.match(load('/services/laptop-desktop-repair-nairobi/'),/How much does laptop repair cost in Nairobi/);
  assert.match(load('/services/computer-upgrades-nairobi/'),/SSD or RAM upgrade/);

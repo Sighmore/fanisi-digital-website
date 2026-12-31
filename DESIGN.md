@@ -19,3 +19,12 @@ One primary assessment action. Short homepage summaries lead to complete service
 ## Evidence
 
 Content structure informed by NN/g concise/scannable/objective web-writing research and GOV.UK clear-structure guidance. UI/UX Pro Max enterprise-service result supports clear hierarchy, readable contrast and low-friction enquiries. Its initial luxury/glass result was rejected as unsuitable for equipment maintenance. Impeccable distill and craft-floor guidance used for removing repetition and card clutter.
+
+
+## Conversion refinement
+
+Retain the FD identity and Fanisi IT trading name. Hero explicitly names computer repairs and maintenance for Nairobi businesses. Short assessment CTA and recognisable WhatsApp action; four maintenance stages; no repeated problem or why-choose block. Practical assurances are combined with the process. Three customer paths follow the hero. Five homepage FAQs link to all ten on About; FAQ schema mirrors each page. No eyebrow is needed because audience and location are already in the headline.
+
+The initial form has three fields, with optional company/equipment details in native details. A validated, explicit Continue to WhatsApp action opens the message for review and sending there. No intermediary preview or delivery confirmation. On mobile, redundant utility and floating bars are removed; contact alternatives are in the menu, conversion section and footer.
+
+Verified content gates hide empty team, testimonial and case-study sections. Configuration lives in config.mjs; unverified domain email remains inactive. Analytics emits only fixed event names/categories to an opt-in DOM integration hook, with no provider, storage, personal details or automatic network requests.

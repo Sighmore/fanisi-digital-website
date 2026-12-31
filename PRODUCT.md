@@ -14,7 +14,7 @@ Business name Fanisi IT; Nairobi, Kenya; +254114488930; fanisidigital@gmail.com.
 
 ## Enquiry contract
 
-Company/institution, contact person, phone or email, equipment type, fleet range, location and needs. Required-field and contact validation; message preview; explicit user action to open WhatsApp. No server submission, browser persistence, automatic messaging or false delivery confirmation.
+Required: full name, phone or email, equipment issue. Optional company, equipment, fleet size and location are inside a native details disclosure. The form validates locally and opens an encoded WhatsApp message only after a valid user submission. The visitor reviews and sends within WhatsApp. No backend submission, browser persistence, automatic message sending or delivery-success claim. Telephone and email alternatives remain visible.
 
 ## Case-study publishing
 
@@ -22,4 +22,4 @@ Reusable template includes equipment problem, findings, work implemented, repair
 
 ## Exclusions
 
-The previous web-development/automation/CRM business positioning, demos and portfolio are retired. No checkout, accounts, invented prices, certifications or maintenance results. The current task creates a local working build; publishing requires a separate deployment instruction.
+The previous web-development/automation/CRM business positioning, demos and portfolio are retired. No checkout, accounts, invented prices, certifications or maintenance results. The current UX refinement is a local working build. Do not publish this round without an explicit deployment instruction. Fanisi IT remains the intended customer-facing name, per the owner’s earlier naming instruction.

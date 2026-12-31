@@ -1,0 +1,68 @@
+[
+  {
+    "width": 320,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 360,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 375,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 390,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 414,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 430,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 768,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 1024,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 1280,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 1440,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  },
+  {
+    "width": 1920,
+    "horizontalOverflow": false,
+    "primaryButtonWrap": false,
+    "imagesLoaded": true
+  }
+]
